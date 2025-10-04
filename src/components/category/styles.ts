@@ -1,4 +1,3 @@
-import { colors } from "@/styles/colors";
 import { StyleSheet } from "react-native";
 const styles = StyleSheet.create({
   container: {
@@ -7,9 +6,8 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   name: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: "600",
-    color: colors.gray[400],
   },
 });
 

@@ -14,7 +14,9 @@ export default function Index() {
           <AntDesign name="plus" size={24} color={colors.green[300]} />
         </TouchableOpacity>
       </View>
-      <Category />
+      <Category name="Projectos" icon="code" isSelected />
+      <Category name="Videos" icon="video-camera" isSelected={false} />
+      <Category name="Artigos" icon="file-text" isSelected={false} />
     </View>
   );
 }
