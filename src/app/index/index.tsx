@@ -1,3 +1,4 @@
+import { Category } from "@/components/category";
 import { colors } from "@/styles/colors";
 import { AntDesign } from "@expo/vector-icons";
 import React from "react";
@@ -13,6 +14,7 @@ export default function Index() {
           <AntDesign name="plus" size={24} color={colors.green[300]} />
         </TouchableOpacity>
       </View>
+      <Category />
     </View>
   );
 }
