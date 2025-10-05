@@ -1,9 +1,16 @@
 import Categories from "@/components/categories";
 import Link from "@/components/link";
 import { colors } from "@/styles/colors";
-import { AntDesign } from "@expo/vector-icons";
+import { AntDesign, MaterialIcons } from "@expo/vector-icons";
 import React from "react";
-import { FlatList, Image, TouchableOpacity, View } from "react-native";
+import {
+  FlatList,
+  Image,
+  Modal,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import styles from "./styles";
 
 export default function Index() {
@@ -18,7 +25,7 @@ export default function Index() {
       <Categories />
 
       <FlatList
-        data={[1, 2, 3, 4]}
+        data={[1, 2, 3, 4, 5, 6, 7]}
         keyExtractor={(item) => item.toString()}
         renderItem={({ item }) => (
           <Link
@@ -31,6 +38,24 @@ export default function Index() {
         contentContainerStyle={styles.linksContent}
         showsVerticalScrollIndicator={false}
       />
+      <Modal visible={true} transparent>
+        <View style={styles.modal}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalCategory}>Curso</Text>
+              <TouchableOpacity>
+                <MaterialIcons
+                  name="close"
+                  size={24}
+                  color={colors.gray[400]}
+                />
+              </TouchableOpacity>
+            </View>
+            <Text style={styles.modalLinkName}>React Native</Text>
+            <Text style={styles.modalUrl}>https://reactnative.dev/</Text>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
