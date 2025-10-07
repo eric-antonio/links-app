@@ -1,5 +1,6 @@
 import Categories from "@/components/categories";
 import Link from "@/components/link";
+import Option from "@/components/options";
 import { colors } from "@/styles/colors";
 import { AntDesign, MaterialIcons } from "@expo/vector-icons";
 import React from "react";
@@ -53,6 +54,10 @@ export default function Index() {
             </View>
             <Text style={styles.modalLinkName}>React Native</Text>
             <Text style={styles.modalUrl}>https://reactnative.dev/</Text>
+            <View style={styles.modalFooter}>
+              <Option name="Excluir" icon="delete" variant="primary" />
+              <Option name="Abrir" icon="language" variant="secondary" />
+            </View>
           </View>
         </View>
       </Modal>

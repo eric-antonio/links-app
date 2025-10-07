@@ -64,6 +64,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.gray[400],
   },
+  modalFooter: {
+    flexDirection: "row",
+    width: "100%",
+    borderTopColor: colors.gray[800],
+    borderTopWidth: 1,
+    paddingVertical: 14,
+    justifyContent: "space-between",
+    marginTop: 32,
+  },
 });
 
 export default styles;
