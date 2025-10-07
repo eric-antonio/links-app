@@ -1,15 +1,16 @@
 import { colors } from "@/styles/colors";
 import { StyleSheet } from "react-native";
 const styles = StyleSheet.create({
-  conatiner: {
+  container: {
     flex: 1,
-    padding: 62,
+    paddingTop: 62,
   },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     paddingHorizontal: 24,
     marginBottom: 32,
+
   },
   title: {
     color: colors.gray[200],

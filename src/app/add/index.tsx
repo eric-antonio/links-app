@@ -1,10 +1,23 @@
+import { colors } from "@/styles/colors";
+import { MaterialIcons } from "@expo/vector-icons";
 import React from "react";
-import { Text, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
+import styles from "./styles";
 
-export default function AddLink() {
+export default function Add() {
   return (
-    <View>
-      <Text>AddLink</Text>
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => {}}>
+          <MaterialIcons
+            name="arrow-back-ios"
+            size={24}
+            color={colors.gray[400]}
+          />
+        </TouchableOpacity>
+        <Text style={styles.title}>Novo</Text>
+      </View>
+      <Text style={styles.label}>Selecione Uma Categoria</Text>
     </View>
   );
 }
