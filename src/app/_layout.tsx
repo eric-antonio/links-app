@@ -10,7 +10,7 @@ export default function Layout() {
         contentStyle: { backgroundColor },
       }}
     >
-      <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="index/index" options={{ headerShown: false }} />
     </Stack>
   );
 }

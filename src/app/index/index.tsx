@@ -3,6 +3,7 @@ import Link from "@/components/link";
 import Option from "@/components/options";
 import { colors } from "@/styles/colors";
 import { AntDesign, MaterialIcons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React from "react";
 import {
   FlatList,
@@ -19,7 +20,7 @@ export default function Index() {
     <View style={styles.container}>
       <View style={styles.header}>
         <Image source={require("@/assets/logo.png")} style={styles.logo} />
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => router.push("/add")}>
           <AntDesign name="plus" size={24} color={colors.green[300]} />
         </TouchableOpacity>
       </View>
@@ -39,7 +40,7 @@ export default function Index() {
         contentContainerStyle={styles.linksContent}
         showsVerticalScrollIndicator={false}
       />
-      <Modal visible={true} transparent>
+      <Modal visible={false} transparent>
         <View style={styles.modal}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
