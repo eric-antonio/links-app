@@ -19,6 +19,8 @@ import {
 import styles from "./styles";
 
 export default function Index() {
+  const [showModal, setShowModal] = React.useState(false);
+  const [link, setLink] = React.useState<LinkStorage | null>(null);
   const [category, setCategory] = React.useState(categories[0].name);
   const [links, setLinks] = React.useState<LinkStorage[]>([]);
 
@@ -35,6 +37,51 @@ export default function Index() {
     }
   }
 
+  function handleDetails(selectedLink: LinkStorage): void {
+    setShowModal(true);
+    setLink(selectedLink);
+  }
+
+  async function handleDelete(id: string | undefined) {
+    try {
+      if (!id) return;
+
+      Alert.alert(
+        "Confirmar exclusão",
+        "Tem certeza que deseja excluir este link?",
+        [
+          {
+            text: "Cancelar",
+            style: "cancel",
+          },
+          {
+            text: "Sim, excluir",
+            style: "destructive",
+            onPress: async () => {
+              try {
+                await linkStorage.remove(id);
+                await getLinks();
+                setShowModal(false);
+              } catch (error) {
+                Alert.alert("Erro ao deletar o link");
+              }
+            },
+          },
+        ]
+      );
+    } catch (error) {
+      Alert.alert("Erro ao deletar o link");
+    }
+  }
+
+  async function handleOpenLink(url: string | undefined) {
+    try {
+      if (!url) return;
+      await linkStorage.redirect(url);
+    } catch (error) {
+      Alert.alert("Erro ao abrir o link");
+    }
+  }
   useFocusEffect(
     useCallback(() => {
       getLinks();
@@ -57,19 +104,19 @@ export default function Index() {
           <Link
             name={item.name}
             url={item.url}
-            onDetails={() => console.log("Link details")}
+            onDetails={() => handleDetails(item)}
           />
         )}
         style={styles.links}
         contentContainerStyle={styles.linksContent}
         showsVerticalScrollIndicator={false}
       />
-      <Modal visible={false} transparent>
+      <Modal visible={showModal} transparent animationType="slide">
         <View style={styles.modal}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalCategory}>Curso</Text>
-              <TouchableOpacity>
+              <Text style={styles.modalCategory}>{link?.category}</Text>
+              <TouchableOpacity onPress={() => setShowModal(false)}>
                 <MaterialIcons
                   name="close"
                   size={24}
@@ -77,11 +124,21 @@ export default function Index() {
                 />
               </TouchableOpacity>
             </View>
-            <Text style={styles.modalLinkName}>React Native</Text>
-            <Text style={styles.modalUrl}>https://reactnative.dev/</Text>
+            <Text style={styles.modalLinkName}>{link?.name}</Text>
+            <Text style={styles.modalUrl}>{link?.url}</Text>
             <View style={styles.modalFooter}>
-              <Option name="Excluir" icon="delete" variant="primary" />
-              <Option name="Abrir" icon="language" variant="secondary" />
+              <Option
+                name="Excluir"
+                icon="delete"
+                variant="primary"
+                onPress={() => handleDelete(link?.id)}
+              />
+              <Option
+                name="Abrir"
+                icon="language"
+                variant="secondary"
+                onPress={() => handleOpenLink(link?.url)}
+              />
             </View>
           </View>
         </View>
