@@ -10,7 +10,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 24,
     marginBottom: 32,
-
   },
   title: {
     color: colors.gray[200],
@@ -21,6 +20,11 @@ const styles = StyleSheet.create({
     color: colors.gray[200],
     fontSize: 14,
     paddingHorizontal: 24,
+  },
+  form: {
+    flex: 1,
+    padding: 24,
+    gap: 16,
   },
 });
 export default styles;
