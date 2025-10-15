@@ -5,8 +5,8 @@ import { LinkStorage, linkStorage } from "@/storage/link-storage";
 import { colors } from "@/styles/colors";
 import { categories } from "@/utils/categories";
 import { AntDesign, MaterialIcons } from "@expo/vector-icons";
-import { router } from "expo-router";
-import React, { useEffect } from "react";
+import { router, useFocusEffect } from "expo-router";
+import React, { useCallback } from "react";
 import {
   Alert,
   FlatList,
@@ -25,15 +25,21 @@ export default function Index() {
   async function getLinks() {
     try {
       const response = await linkStorage.get();
-      setLinks(response);
+
+      const filteredLinks = response.filter(
+        (link) => link.category === category
+      );
+      setLinks(filteredLinks);
     } catch (error) {
       Alert.alert("Erro ao carregar os links");
     }
   }
 
-  useEffect(() => {
-    getLinks();
-  }, [category]);
+  useFocusEffect(
+    useCallback(() => {
+      getLinks();
+    }, [category])
+  );
   return (
     <View style={styles.container}>
       <View style={styles.header}>

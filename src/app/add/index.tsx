@@ -27,9 +27,9 @@ export default function Add() {
           category,
         },
       ]);
-      const data = await linkStorage.get();
-      console.log(data);
-      router.back();
+      Alert.alert("Seucesso", "Link adicionado com sucesso", [
+        { text: "OK", onPress: () => router.back() },
+      ]);
     } catch (error) {
       Alert.alert("Erro", "Não foi possível adicionar o link");
       console.log(error);
